@@ -1,0 +1,50 @@
+#Difficulty modes
+[modes]
+	#Forces a single difficulty mode for every world and hides the selection
+	#in the world creation screen.
+	#Values: DEFAULT (per-world selection at world creation), NORMAL, HARD, RANDOM.
+	#RANDOM is the default: no picker is shown and a random purge event may
+	#happen on some days instead.
+	forcedMode = "RANDOM"
+
+#Random purge event
+[random]
+	#Chance that a given Minecraft day is a purge day, so the coming night
+	#becomes a random purge event. 0.08 is roughly once every 12 days.
+	# Default: 0.08
+	# Range: 0.0 ~ 1.0
+	chance = 0.02
+	#How much longer a random purge night is compared to a vanilla night
+	#(requires Better Days). -1 leaves the Better Days setting untouched,
+	#1 = vanilla length, 4 = four times longer, and so on.
+	# Default: -1.0
+	# Range: -1.0 ~ 1.7976931348623157E308
+	nightDuration = -1.0
+	#Prevent sleeping through a random purge night.
+	blockSleep = true
+	#Purge nights only start once the world has reached this many days.
+	#0 means they can start on the first day.
+	# Default: 0
+	# Range: > 0
+	onlyAfterDay = 10
+	#How many purge nights may happen in a world.
+	#-1 means unlimited.
+	# Default: -1
+	# Range: > -1
+	purgeNightsAmount = -1
+
+#Wanderer settings
+[wanderers]
+	#If true, purge-night wanderers may spawn holding a torch or lantern.
+	wandererLights = true
+
+#Feature toggles
+[features]
+	#When false, wanderers do not spawn.
+	wanderers = true
+	#When false, corpses are not created.
+	corpses = true
+	#When false, player corpses are not created.
+	playerCorpses = true
+	#When false, blood is not spawned.
+	blood = true

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de jugadores</title>
+<style>
+  :root{
+    --bg:#070b10; --card:#0d141c; --line:#1b2836; --text:#e8f1f7; --muted:#8aa0b2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:22px 18px 30px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+  h1{font-size:22px;margin:0;letter-spacing:.2px}
+  .sub{color:var(--muted);font-size:12.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .chip{background:#12202c;color:#7fd1c0;border:1px solid #1e3846;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600}
+  main{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+  .mapcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;position:relative;flex:0 0 480px}
+  aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;flex:1 1 270px;min-width:250px}
+  aside h2{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:2px 0 10px}
+  .p{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid #131f2a}
+  .p:last-child{border-bottom:0}
+  .dot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 10px currentColor}
+  .name{font-size:14px;font-weight:650}
+  .meta{font-size:11.5px;color:var(--muted);margin-top:1px;font-variant-numeric:tabular-nums}
+  .hint{position:absolute;left:16px;bottom:14px;color:#5f778a;font-size:10.5px;letter-spacing:.02em}
+  footer{color:#5f778a;font-size:11px;margin-top:14px;line-height:1.5}
+  svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Mapa de jugadores</h1>
+      <div class="sub"><span class="chip">Overworld</span><span id="count"></span><span>·</span><span id="ts"></span></div>
+    </div>
+  </header>
+  <main>
+    <div class="mapcard">
+      <svg id="map" viewBox="0 0 460 820" role="img" aria-label="Mapa con la posición de los jugadores"></svg>
+      <div class="hint">↑ Norte (−Z) &nbsp;·&nbsp; → Este (+X) &nbsp;·&nbsp; 1 punto = 1 jugador</div>
+    </div>
+    <aside>
+      <h2>Conectados</h2>
+      <div id="list"></div>
+    </aside>
+  </main>
+  <footer>Posiciones leídas por consola (RCON). El servidor no se modificó.<br>
+  Etiquetas desplazadas con línea guía cuando dos jugadores están muy cerca.</footer>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const players = [
+  { name:"Rizuko343",  x:721.9186570659505, y:105, z:1423.6373700402453, color:"#ffd166" },
+  { name:"Ecorot1411", x:1223.6477312884904, y:-37.565431166206416, z:-71.65660349559666, color:"#ef476f" },
+  { name:"CaiyVT",     x:784.5322587440467, y:93, z:-181.6147026850291, color:"#06d6a0" },
+  { name:"Brian17",    x:1219.3287508475646, y:-38.9375, z:-82.44446011720927, color:"#4cc9f0" },
+  { name:"VoidFl4me",  x:783.9451236612525, y:98.5, z:-188.8935297172206, color:"#f78c6b" }
+];
+const zone = { x1:656, x2:991, z1:-368, z2:207 };
+
+const svg = document.getElementById("map");
+const W = 460, H = 820, ml = 58, mr = 24, mt = 26, mb = 58;
+function el(tag, attrs = {}, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+// bounds (players + safe zone)
+let minX = Math.min(...players.map(p => p.x), zone.x1);
+let maxX = Math.max(...players.map(p => p.x), zone.x2);
+let minZ = Math.min(...players.map(p => p.z), zone.z1);
+let maxZ = Math.max(...players.map(p => p.z), zone.z2);
+const padX = (maxX - minX) * 0.06, padZ = (maxZ - minZ) * 0.035;
+minX -= padX; maxX += padX; minZ -= padZ; maxZ += padZ;
+const spanX = maxX - minX, spanZ = maxZ - minZ;
+const iw = W - ml - mr, ih = H - mt - mb;
+const scale = Math.min(iw / spanX, ih / spanZ);
+const ox = ml + (iw - spanX * scale) / 2;
+const oy = mt + (ih - spanZ * scale) / 2;
+const sx = x => ox + (x - minX) * scale;
+const sy = z => oy + (maxZ - z) * scale;
+
+// background
+svg.appendChild(el("rect", { x:0, y:0, width:W, height:H, rx:10, fill:"#0a1118" }));
+
+// grid
+const step = spanZ > 1400 ? 250 : spanZ > 700 ? 100 : 50;
+const g = el("g", { stroke:"#16232f", "stroke-width":1 });
+for (let x = Math.ceil(minX / step) * step; x <= maxX; x += step) {
+  const X = sx(x);
+  g.appendChild(el("line", { x1:X, y1:oy, x2:X, y2:oy + spanZ * scale }));
+}
+for (let z = Math.ceil(minZ / step) * step; z <= maxZ; z += step) {
+  const Y = sy(z);
+  g.appendChild(el("line", { x1:ox, y1:Y, x2:ox + spanX * scale, y2:Y }));
+}
+svg.appendChild(g);
+
+// axis labels
+const gl = el("g", { fill:"#5f778a", "font-size":10.5, "font-family":"ui-sans-serif,system-ui,sans-serif" });
+for (let x = Math.ceil(minX / step) * step; x <= maxX; x += step) {
+  gl.appendChild(el("text", { x:sx(x), y:oy + spanZ * scale + 16, "text-anchor":"middle" }, Math.round(x)));
+}
+for (let z = Math.ceil(minZ / step) * step; z <= maxZ; z += step) {
+  gl.appendChild(el("text", { x:ox - 8, y:sy(z) + 3.5, "text-anchor":"end" }, Math.round(z)));
+}
+gl.appendChild(el("text", { x:ox + spanX * scale, y:H - 16, "text-anchor":"end", fill:"#7b93a6" }, "X"));
+gl.appendChild(el("text", { x:14, y:oy - 8, fill:"#7b93a6" }, "Z"));
+svg.appendChild(gl);
+
+// compass
+const comp = el("g", { "font-family":"ui-sans-serif,system-ui,sans-serif" });
+comp.appendChild(el("text", { x:W - 28, y:34, "text-anchor":"middle", fill:"#9fb6c6", "font-size":12, "font-weight":700 }, "N"));
+comp.appendChild(el("path", { d:`M ${W-28} 12 l 4 9 l -8 0 z`, fill:"#9fb6c6" }));
+svg.appendChild(comp);
+
+// safe zone
+const zx = Math.min(sx(zone.x1), sx(zone.x2));
+const zy = Math.min(sy(zone.z1), sy(zone.z2));
+const zw = Math.abs(sx(zone.x2) - sx(zone.x1));
+const zh = Math.abs(sy(zone.z2) - sy(zone.z1));
+svg.appendChild(el("rect", { x:zx, y:zy, width:zw, height:zh, rx:3,
+  fill:"rgba(123,216,143,0.07)", stroke:"#4f9d63", "stroke-width":1.2, "stroke-dasharray":"6 5" }));
+svg.appendChild(el("text", { x:zx + 7, y:zy + 15, fill:"#8fd7a0", "font-size":10.5,
+  "font-family":"ui-sans-serif,system-ui,sans-serif", "font-weight":600 }, "Zona segura"));
+
+// label measuring
+const ctx = document.createElement("canvas").getContext("2d");
+const FONT = '600 13px ui-sans-serif, system-ui, "Segoe UI", sans-serif';
+ctx.font = FONT;
+
+const placed = [];
+const layer = el("g");
+svg.appendChild(layer);
+
+function intersects(a, b) {
+  return !(a.x + a.w + 3 < b.x || b.x + b.w + 3 < a.x || a.y + a.h + 3 < b.y || b.y + b.h + 3 < a.y);
+}
+
+const entries = players.map(p => ({ ...p, cx:sx(p.x), cy:sy(p.z) }));
+
+// draw dots first
+for (const p of entries) {
+  layer.appendChild(el("circle", { cx:p.cx, cy:p.cy, r:12, fill:p.color, opacity:0.16 }));
+  layer.appendChild(el("circle", { cx:p.cx, cy:p.cy, r:6.4, fill:p.color, stroke:"#081018", "stroke-width":1.6 }));
+}
+
+// place labels
+const labelLayer = el("g", { "font-family":'ui-sans-serif, system-ui, "Segoe UI", sans-serif', "font-size":13, "font-weight":600 });
+svg.appendChild(labelLayer);
+
+const candidates = [[16, 4, "start"], [-16, 4, "end"], [0, -20, "middle"], [0, 27, "middle"]];
+for (const r of [28, 40, 52, 64]) {
+  for (const deg of [-60, -30, 0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]) {
+    const rad = deg * Math.PI / 180;
+    const dx = Math.cos(rad) * r, dy = Math.sin(rad) * r * 0.72;
+    candidates.push([dx, dy, dx >= 0 ? "start" : "end"]);
+  }
+}
+
+for (const p of entries) {
+  const w = ctx.measureText(p.name).width;
+  let best = null;
+  for (const [dx, dy, anchor] of candidates) {
+    const ax = p.cx + dx, ay = p.cy + dy;
+    let rx = anchor === "start" ? ax : anchor === "end" ? ax - w : ax - w / 2;
+    const rect = { x:rx, y:ay - 12, w:w, h:17 };
+    if (rect.x < 6 || rect.x + rect.w > W - 6 || rect.y < 18 || rect.y + rect.h > H - 40) continue;
+    if (placed.some(q => intersects(rect, q))) continue;
+    best = { ax, ay, rect, anchor };
+    break;
+  }
+  if (!best) {
+    best = { ax:p.cx + 16, ay:p.cy + 4, rect:{ x:p.cx + 16, y:p.cy - 12, w:w, h:17 }, anchor:"start" };
+  }
+  placed.push(best.rect);
+
+  const dist = Math.hypot(best.ax - p.cx, best.ay - p.cy);
+  if (dist > 18) {
+    labelLayer.appendChild(el("line", { x1:p.cx, y1:p.cy, x2:best.ax, y2:best.ay,
+      stroke:p.color, "stroke-width":1.1, opacity:0.5, "stroke-dasharray":"2 3" }));
+  }
+  const t = el("text", { x:best.ax, y:best.ay, "text-anchor":best.anchor, fill:"#eef6fb",
+    stroke:"#081018", "stroke-width":4, "stroke-linejoin":"round", "paint-order":"stroke" }, p.name);
+  labelLayer.appendChild(t);
+}
+
+// timestamp + list
+document.getElementById("ts").textContent = new Date().toLocaleString("es-ES", { dateStyle:"medium", timeStyle:"short" });
+document.getElementById("count").textContent = players.length + " conectados";
+const list = document.getElementById("list");
+[...entries].sort((a, b) => b.z - a.z).forEach(p => {
+  const row = document.createElement("div");
+  row.className = "p";
+  row.innerHTML = `<span class="dot" style="color:${p.color};background:${p.color}"></span>
+    <div><div class="name">${p.name}</div>
+    <div class="meta">X ${Math.round(p.x)} · Z ${Math.round(p.z)}</div></div>`;
+  list.appendChild(row);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+repeat-message-seconds: 3 # Seconds between repeated login message when trying to log in
+enable-blindness-effect: true # Apply blindness effect to unregistered/unlogged players
+kick-timeout-seconds: 300 # Player kicked after X seconds (Default is 5 minutes) if not logged in/registered.
+
+session-length: 7 # Length of session in days. Players won't have to log in again until this time has passed.
+2fa-allowed: true
+2fa-confirm-timeout: 300 # Seconds player has to confirm 2FA setup before it expires.
+
+min-password-length: 8
+
+delacc-confirm-timeout: 30 # Seconds player has to confirm account deletion before it expires.
+
+block-chat-before-login: true # Prevent unlogged/unregistered players from chatting
+
+message: # Configurable messages
+
+  # --- Registration ---
+  register: "§cUso: /register <clave> <clave> (deben coincidir)"
+  register_mismatch: "§cLas claves no coinciden."
+  register_success: "§aRegistro correcto. Ya has iniciado sesión."
+  already_registered: "§cYa estás registrado."
+  not_registered: "§cNo estás registrado."
+  too_short: "§cLa clave debe tener al menos 8 caracteres."
+
+  # --- Login ---
+  login: "§eInicia sesión para continuar: /login <clave>"
+  login_success: "§aSesión iniciada."
+  login_fail: "§cClave incorrecta."
+  already_loggedin: "§eYa has iniciado sesión."
+  too_many_attempts: "§cDemasiados intentos fallidos. Has sido expulsado."
+  timeout: "§cTiempo de inicio de sesión agotado (%seconds% s)."
+  must_login_chat: "§cDebes iniciar sesión para hablar."
+
+  # --- 2FA ---
+  2faprompt: "§ePuedes activar el doble factor con /enable2fa"
+  2faenabled: "§c2FA activo. Uso: /login <clave> <código de 6 dígitos>"
+  2falogin_success: "§aSesión iniciada. Tu sesión está activa, no hará falta 2FA la próxima vez."
+  2fainvalid_format: "§cFormato de código 2FA inválido."
+  2fainvalid_code: "§cCódigo 2FA inválido."
+  2fa_already_enabled: "§cEl 2FA ya está activado."
+  2fa_not_enabled: "§cEl 2FA no está activado en tu cuenta."
+  2fa_enabled: "§a¡2FA activado! Añade este secreto a Google Authenticator:"
+  2fa_disabled: "§a2FA desactivado. La próxima vez solo necesitarás tu clave."
+  2fa_not_allowed: "§cEl 2FA no está permitido en este servidor."
+
+  # --- 2FA Confirmation ---
+  2fa_confirm_prompt: "§aAbre tu app de autenticación y ejecuta /2faconfirm <código> en %seconds% segundos."
+  2fa_confirm_expired: "§cLa confirmación 2FA expiró. Ejecuta /enable2fa otra vez."
+  2fa_confirm_success: "§a¡2FA activado correctamente en tu cuenta!"
+  2fa_confirm_usage: "§cUso: /2faconfirm <código de 6 dígitos>"
+  2fa_no_pending: "§cNo tienes una configuración 2FA pendiente. Ejecuta /enable2fa primero."
+  2fa_already_pending: "§eYa tienes una configuración 2FA pendiente. Mira el chat para ver el secreto."
+
+  # --- Account Management ---
+  account_deleted_success: "§aTu cuenta ha sido eliminada."
+  account_delete_cancelled: "§cEliminación de cuenta cancelada."
+  account_delete_2fa_confirm_usage: "§cUso: /delacc confirm <código de 6 dígitos>"
+  account_delete_no2fa_confirm_usage: "§cUso: /delacc confirm <clave>"
+  account_delete_2fa_confirm_prompt: "§aPara confirmar el borrado, ejecuta /delacc confirm <código> en %seconds% segundos."
+  account_delete_no2fa_confirm_prompt: "§aPara confirmar el borrado, ejecuta /delacc confirm <clave> en %seconds% segundos."
+  account_delete_fail: "§cNo se pudo eliminar tu cuenta."
+  account_delete_expired: "§cEl borrado expiró. Ejecuta /delacc otra vez."
+  account_delete_invalid_2fa: "§cCódigo 2FA inválido. Borrado cancelado."
+  account_delete_no_pending: "§cNo tienes un borrado pendiente. Usa /delacc primero."
+  account_delete_no_password: "§cNo se encontró una clave para tu cuenta."
+  account_delete_wrong_password: "§cClave incorrecta. Borrado cancelado."
+  account_delete_usage: "§cUso: /delacc confirm <código/clave> O /delacc cancel"
+  must_login_delete: "§cDebes iniciar sesión para borrar tu cuenta."
+  must_login: "§cDebes iniciar sesión para usar este comando."
+  changepass_usage: "§cUso: /changepass <jugador> <nueva_clave>"
+  changepass_success: "§aLa clave de %player% ha sido cambiada."
+  changepass_notify: "§eUn administrador cambió tu clave. Si no lo pediste, avisa a un admin."
+
+  # --- General / Errors ---
+  only_players: "§cEste comando solo lo pueden usar jugadores."
+  player_not_online: "§cEse jugador no está conectado."
+  no_permission: "§cNo tienes permiso."
+  reload_success: "§aConfiguración recargada."
+  internal_error: "§cError interno. Avisa a un administrador."

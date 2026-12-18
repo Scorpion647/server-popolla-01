@@ -1,0 +1,7 @@
+Mundo: world | spawn: (714, 64, 62)
+
+Brian17: last=[779.6476821761547, 104.0, -227.08722981360603] dim=minecraft:overworld bed=(778, 104, -227, 'minecraft:overworld') death=(791, 46, 98, 'minecraft:overworld') health=7.0 xp=1
+Ecorot1411: last=[794.3447926607531, 93.0, -181.97676922333775] dim=minecraft:overworld bed=(786, 94, -178, 'minecraft:overworld') death=(770, 70, 60, 'minecraft:overworld') health=19.739999771118164 xp=5
+Rizuko343: last=[818.5746129119909, 95.0, -2.3506362281572177] dim=minecraft:overworld bed=None death=(815, 167, -9, 'minecraft:overworld') health=19.833332061767578 xp=0
+Scorpion647: last=[786.0605000371502, 94.5625, -178.42911690125493] dim=minecraft:overworld bed=(786, 94, -178, 'minecraft:overworld') death=(784, 93, -197, 'minecraft:overworld') health=20.0 xp=1
+VoidFl4me: last=[787.6999999880791, 94.0, -178.30000001192093] dim=minecraft:overworld bed=(784, 94, -178, 'minecraft:overworld') death=(844, 90, -343, 'minecraft:overworld') health=19.0 xp=8

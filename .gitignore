@@ -1,0 +1,19 @@
+# Copias de seguridad, logs y datos generados
+logs/
+crash-reports/
+backups/
+
+# Secretos / credenciales
+automodpack/credentials/
+config/SimpleLogin/passwords.db
+*.lock
+
+# Caché regenerable de AutoModpack
+automodpack/server/
+
+# Archivos temporales / del sistema
+*.tmp
+*.bak
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,271 @@
+#Config schema version. Do not edit.
+# Default: 1
+# Range: > 0
+config_version = 6
+
+#Client-side settings (sound, visuals, etc.)
+[client]
+	#Play the mod's horror music (chase start, chase loop, chase end and rising tension)
+	horrorMusic = true
+	#Play jumpscare sounds
+	jumpscareSounds = true
+	#Play the rising tension track when a fragile player is being stalked
+	risingTension = true
+	#Play the rising tension track whenever a psycho targets a player, not only for fragile or first-time victims.
+	alwaysWarnWithMusic = false
+	#Render the scared villager face overlay
+	scaredFace = true
+	#Show on-screen danger hints, like the flashing warning while a psycho searches for you.
+	dangerHints = true
+
+#Blood settings
+[blood]
+	#Allows blood on blocks.
+	tile_blood = true
+	#How many in-game days blood stays before disappearing. -1 disables it.
+	# Default: -1
+	# Range: -1 ~ 9999
+	bloodDespawnDays = -1
+	#Blocks that never receive blood. Use block ids such as minecraft:grass_block.
+	bloodBlockBlacklist = []
+	#Any damage above the normal blood threshold draws blood from any mob, villager or player, regardless of the attacker or weapon.
+	bloodOnAnyDamage = false
+
+#Chance values for psycho behavior
+[psycho_chances]
+	#A chance of a villager to be a psycho. The default 0.1 also forces a psycho after 10 failed rolls; any other value is a pure chance.
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	psychoChance = 0.1
+	#If true, babies born from breeding can become psychos at the same chance as naturally spawned villagers.
+	psychoBabies = true
+	#A chance of the next attack being at night; any daytime otherwise.
+	# Default: 0.9
+	# Range: 0.0 ~ 1.0
+	psycho_night_attack_chance = 0.9
+	#Chance to force the next target to be a player (default 0.05 = 5% chance).
+	# Default: 0.05
+	# Range: 0.0 ~ 1.0
+	urgeToAttackPlayerChance = 0.05
+
+[night_activity]
+	enabled_psycho = true
+	enabled_villager = true
+
+#Relative spawn weights for psycho types. -1 disables a type.
+[psycho_types]
+	#Relative weight of normal psychos.
+	# Default: 0.4
+	# Range: -1.0 ~ 100.0
+	normal = 0.4
+	#Relative weight of mimic psychos. Ignored when MCA Reborn is installed.
+	# Default: 0.1
+	# Range: -1.0 ~ 100.0
+	mimic = 0.1
+	#Relative weight of snatcher psychos, the ones that drag players into the labyrinth.
+	# Default: 0.1
+	# Range: -1.0 ~ 100.0
+	snatcher = 0.1
+	#Relative weight of kidnapper psychos, the ones that take villagers into their basement.
+	# Default: 0.4
+	# Range: -1.0 ~ 100.0
+	kidnapper = 0.4
+	#If true, each psycho type other than normal can be spawned only once per world. Later rolls of that type become normal psychos.
+	oncePerWorld = true
+
+#Optional horror features and scenarios. Most are one-time per-world/per-player.
+[features]
+	#Psychos that claim a bed in a village get a hidden basement, and kidnappers take villagers down into it.
+	basements = true
+	#The murder shack generates once per world in the wild.
+	murderShack = true
+	#Digging ground near a psycho can turn up a villager head.
+	villagerHeads = true
+	#The scared villager night event can trigger.
+	scaredVillager = true
+	#The murder scene night event can trigger.
+	murderScene = true
+	#Adds two day old corpses, heads and blood around beds in abandoned villages, plus a single frenzy psycho in the first abandoned village found per world.
+	abandonedVillage = true
+
+#Reputation changes from killing psychos
+[reputation]
+	#Reputation given to nearby villagers when a player kills a psycho. Set to 0 to disable.
+	# Default: 50
+	# Range: 0 ~ 100
+	psychoKillReputation = 50
+
+#Attack chance multipliers
+[attack_multipliers]
+	#For chance to attack animals
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	animalAttackMultiplier = 1.0
+	#For chance to attack villagers
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	villagerAttackMultiplier = 1.0
+	#For chance to attack players
+	# Default: 1.0
+	# Range: 0.0 ~ 10.0
+	playerAttackMultiplier = 1.0
+
+#Psycho damage
+[damage]
+	#Multiplier applied to damage dealt by psychos.
+	# Default: 1.0
+	# Range: 0.0 ~ 100.0
+	psychoDamageMultiplier = 1.0
+
+#Rest times in minutes (1 minute = 1200 ticks). Each situation picks a random value between its min and max.
+[rest_minutes]
+	#Min minutes to rest after killing a player
+	# Default: 10
+	# Range: > 0
+	playerKillMin = 10
+	#Max minutes to rest after killing a player
+	# Default: 60
+	# Range: > 0
+	playerKillMax = 60
+	#Min minutes to rest after killing a villager
+	# Default: 10
+	# Range: > 0
+	villagerKillMin = 10
+	#Max minutes to rest after killing a villager
+	# Default: 60
+	# Range: > 0
+	villagerKillMax = 60
+	#Min minutes to rest after killing an animal
+	# Default: 5
+	# Range: > 0
+	otherKillMin = 5
+	#Max minutes to rest after killing an animal
+	# Default: 40
+	# Range: > 0
+	otherKillMax = 40
+	#Min minutes assigned as the initial rest at spawn
+	# Default: 5
+	# Range: > 0
+	firstAssignMin = 5
+	#Max minutes assigned as the initial rest at spawn
+	# Default: 50
+	# Range: > 0
+	firstAssignMax = 50
+	#Min minutes to rest after a failed chase
+	# Default: 1
+	# Range: > 0
+	failedChaseMin = 1
+	#Max minutes to rest after a failed chase
+	# Default: 20
+	# Range: > 0
+	failedChaseMax = 20
+
+#Psycho behavior and targeting settings
+[psycho_behavior]
+	#If true, psychos will attack ONLY players and their attacks will be coordinated.
+	coordinatedPsychos = false
+	#If true, psychos can attack players.
+	psychosAttackPlayers = true
+	#If true, psychos can attack villagers.
+	psychosAttackVillagers = true
+	#If true, psychos can attack animals.
+	psychosAttackAnimals = true
+	#If true, psychos can attack psychos.
+	psychosAttackPsychos = true
+	#Maximum horizontal distance for target selection. 128 cuts off the search box corners.
+	# Default: 128
+	# Range: 1 ~ 128
+	maxTargetRange = 128
+	#If true, psychos will not target players for the first 1-2 days.
+	earlyPlayerProtection = true
+
+#Roleplay mode
+[roleplay]
+	#If true, a player holding the murder weapon is not targeted by psychos and sees psycho villagers' name tags in red; the holder's own name tag is hidden.
+	enabled = false
+
+#Villager settings
+[villagers]
+	#If true, villagers regenerate health while sleeping in a bed.
+	healVillagersInBeds = true
+
+#Spawning settings
+[spawning]
+	#If true, headless villagers will not spawn.
+	disableHeadlessVillager = false
+
+#Psycho mechanics (movement, obstacles, doors, mining)
+[psycho_mechanics]
+	#If true, psychos jump to reach targets on ledges and to leap gaps while chasing.
+	psychoJump = true
+	#If true, psychos hand-mine simple blocks (wood, dirt, glass and the like) when a target is visible but blocked.
+	psychoMine = true
+	#If true, psychos break down closed doors that stand between them and a chased target instead of opening them.
+	doorBreak = true
+	#If true, psychos only mine blocks while they can see the target. If false they dig even when the target is hidden behind the block.
+	requireLineOfSightToMine = false
+	#If true, psychos climb ladders when they need to follow a target up.
+	climbLadders = true
+	#If true, a psycho that would be killed while it is not chasing its attacker cancels the fatal hit, heals to full hitpoints and attacks back. The same happens on the first hit it takes within 6 seconds of killing something. Works against any attacker, not only players.
+	secondWind = true
+
+#Corpse settings
+[corpses]
+	#If true, corpses are enabled.
+	corpses = true
+	#If true, corpses despawn.
+	corpsesDespawn = false
+	#How many days a corpse stays before despawning (if corpsesDespawn is true).
+	# Default: 6
+	# Range: 1 ~ 999
+	corpseDespawnDays = 6
+	#How many days a corpse stays before despawning AFTER a player interacted with it (if corpsesDespawn is true).
+	# Default: 1
+	# Range: 1 ~ 999
+	corpse_despawn_days_after_interaction = 1
+	#If true, every player's kill drop corpse.
+	player_kill_corpses = false
+	#If true, a player killing a psycho outside the labyrinth leaves a corpse and blood, even without the murder weapon. Non-lethal player hits do not draw blood.
+	player_psycho_kills_leave_corpse = true
+	#If true, every non-player's kill drop corpse.
+	other_kill_corpses = false
+	#Allow player corpses.
+	player_corpses = true
+
+#Compatibility settings
+[compatibility]
+	#Nostalgic villagers resource pack compat.
+	nostalgic_villagers_compat = false
+
+#Wanderer is a villager that spawns far near a player.
+[wanderer]
+	#Chance for a wanderer to spawn. Spawn attempts have 5 minutes interval.
+	# Default: 0.12
+	# Range: 0.0 ~ 1.0
+	wandererSpawnChance = 0.12
+	#Chance for a wanderer to be a psycho
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	wandererPsychoChance = 0.5
+	#How many wanderers can spawn near players. Also if it equals 1 then wanderers won't spawn after a player kills a psycho wanderer.
+	# Default: 1
+	# Range: 0 ~ 9999
+	wandererSpawnLimit = 1
+	#How many wanderers can spawn near players.
+	# Default: 6000
+	# Range: 1 ~ 9999999
+	wandererSpawnInterval = 6000
+	#If true, purge-night wanderers have a 10% chance to carry a torch (80%) or a lantern (20%).
+	wandererCarriesLight = false
+
+#Item and drops
+[item]
+	#What villagers use as a weapon and drop when killed; does not affect the damage. Killing with that item will drop corpses.
+	murder_weapon_item_id = "minecraft:iron_hoe"
+	#If true, psychos drop their weapon when killed.
+	do_psycho_drop = true
+
+#Chat messages
+[messages]
+	#If true, a message revealing whether the villager was a psycho is sent in chat when a villager dies. Not sent when a player kills the villager with the murder weapon.
+	announceVillagerPsychoStatus = false

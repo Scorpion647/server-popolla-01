@@ -1,0 +1,25 @@
+#Blood Zombie behavior settings.
+[blood_zombie]
+	#Whether Blood Zombies use persistent player tracking during Blood Moons.
+	bloodZombiePersistentTracking = false
+	#Whether Blood Zombies can break blocks during Blood Moons.
+	bloodZombieBlockBreaking = false
+
+#Blood Moon Gaze settings.
+[blood_moon_gaze]
+	#Whether the Blood Zombie gaze mechanic can apply or refresh Blood Moon Gaze.
+	bloodMoonZombieGazeEnabled = false
+
+#Super Blood Moon behavior settings.
+[super_blood_moon]
+	#Whether Blood Zombies can transfer incoming damage to nearby normal zombies during a Super Blood Moon.
+	superBloodMoonDamageTransfer = false
+	#Whether Blood Zombies heal from damage dealt during a Super Blood Moon.
+	superBloodMoonLifesteal = false
+
+#Blood Shambler behavior settings.
+[blood_shambler]
+	#Whether Blood Shamblers spawn during Blood Moons.
+	#When disabled, Shamblers will not be spawned by Blood Moon events.
+	#Spawn eggs and commands are not affected by this setting.
+	bloodShamblerEnabled = false
